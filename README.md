@@ -71,14 +71,6 @@ Built as a university final project at the Instituto Tecnológico de Costa Rica 
 | Charlie Abarca | SQL Server and MySQL sources and their ETLs; DW schema; sales targets; Power BI reports and CSV export |
 | Dilan Hernandez | Neo4j source: graph model and Cypher seed, Express API, React app, ETL |
 
-**My role:** I built the Supabase/PostgreSQL pipeline end to end:
-* data seeding through the REST API, with injected purchase patterns;
-* the incremental ETL into the DW (CRC→USD conversion, insert-or-update into `FactVentas`);
-* the Apriori pipeline and its rule store, with soft-delete versioning;
-* the React app that recommends products while an order is being built.
-
-I also wrote the loader that fills the DW `Equivalencias` table, a DW reset script and the project documentation.
-
 ---
 
 ## Architecture
