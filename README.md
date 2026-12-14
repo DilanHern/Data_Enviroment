@@ -504,18 +504,5 @@ ORDER BY ventas_usd DESC;
 
 ---
 
-## What I Learned
-* **Integrating sources that disagree.** Every database had its own product code, currency, channel names and gender encoding. A mapping table (`Equivalencias`) plus natural keys (email for customers, SKU for products) proved simpler and sturdier than matching records field by field.
-* **Incremental, re-runnable loads.** A log of the last loaded timestamp, combined with insert-or-update into `FactVentas`, lets the Supabase ETL run again without duplicating sales. I also had to convert UTC timestamps to Costa Rica time before picking the day, so that each sale lands on the right `DimTiempo` row.
-* **Apriori needs signal, and rules need history.** Uniformly random orders have no patterns to discover, so I seeded correlated product groups on purpose. Soft-deleting rules (`active`, `deleted_at`) keeps a history between runs while the app only uses the current ones.
-* **What I would improve with more time:**
-  * a shared ETL module instead of five copies of the same find-or-create logic;
-  * bulk, set-based loads;
-  * one configuration convention (`.env`) for every module;
-  * Docker Compose for the five databases;
-  * automated tests for the transformations.
-
----
-
 ## License
 No license file has been added to this repository yet, so default copyright applies. Add a `LICENSE` file (for example MIT) to allow reuse.
